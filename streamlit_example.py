@@ -12,7 +12,7 @@ To run:
 1) Create a virtualenv and install dependencies:
    pip install streamlit pandas numpy plotly scikit-learn
 2) Run:
-   streamlit run streamlit_app_app.py
+   streamlit run stremlit.py
 """
 
 import streamlit as st
@@ -84,7 +84,7 @@ with st.expander("Data preview and info", expanded=True):
 # Column selection for plotting
 numeric_cols = df.select_dtypes(include=[np.number]).columns.tolist()
 cat_cols = df.select_dtypes(include=['object', 'category']).columns.tolist()
-\st_col1, st_col2 = st.columns([2, 1])
+st_col1, st_col2 = st.columns([2, 1])
 with st_col1:
     st.subheader("Interactive charts")
     chart_type = st.selectbox("Chart type", ["Line", "Scatter", "Bar"], index=0)
